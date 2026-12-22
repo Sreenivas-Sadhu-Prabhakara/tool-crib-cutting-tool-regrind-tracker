@@ -560,3 +560,34 @@ func TestCSVNeutralisesFormulas(t *testing.T) {
 		t.Fatalf("%s", got)
 	}
 }
+
+func TestAPartUsedPieceCannotGiveAllItsEdgesAgain(t *testing.T) {
+	b, ravi, ins, _ := newBook(t)
+	b.must(Entry{Kind: KindReceive, Item: ins, Qty: 5, Price: rs("400")})
+	is := b.must(Entry{Kind: KindIssue, Item: ins, Qty: 5, Operator: ravi})
+	// Edges wasted on the 4 finished ones leave the overall total far from its limit.
+	b.must(Entry{Kind: KindReturn, Issue: is, Back: &Back{Spent: 4, Part: 1, Edges: ip(5)}})
+	is = b.must(Entry{Kind: KindIssue, Item: ins, Qty: 1, PartUsed: true, Operator: ravi})
+	b.refuse("between 0 and 3", Entry{Kind: KindReturn, Issue: is, Back: &Back{Spent: 1, Edges: ip(4)}})
+	b.must(Entry{Kind: KindReturn, Issue: is, Back: &Back{Spent: 1, Edges: ip(3)}})
+}
+
+func TestAToolCannotMoveBeforeItsLastMove(t *testing.T) {
+	b, ravi, _, mill := newBook(t)
+	b.must(Entry{Kind: KindReceive, Item: mill, Qty: 1, Price: rs("3000")})
+	is := b.must(Entry{Kind: KindIssue, Unit: "EM10-001", Operator: ravi, On: "2026-03-10"})
+	b.must(Entry{Kind: KindReturn, Issue: is, Result: Dull, On: "2026-03-12"})
+	b.refuse("already dull on 2026-03-12", Entry{Kind: KindRegrindOut, Units: []string{"EM10-001"}, On: "2026-03-11"})
+}
+
+func TestPiecesNeverBookedAreNotFree(t *testing.T) {
+	b, ravi, ins, _ := newBook(t)
+	b.refuse("with a price first", Entry{Kind: KindCount, Item: ins, Counted: ip(2), CountedPart: ip(0)})
+	b.must(Entry{Kind: KindReceive, Item: ins, Qty: 1, Price: rs("400")})
+	b.must(Entry{Kind: KindCount, Item: ins, Counted: ip(3), CountedPart: ip(0)})
+	is := b.must(Entry{Kind: KindIssue, Item: ins, Qty: 3, Operator: ravi})
+	b.must(Entry{Kind: KindReturn, Issue: is, Back: &Back{Spent: 3, Edges: ip(12)}})
+	if c := b.cost(ins); c.Cost != 120000 || *c.PerEdge != 10000 {
+		t.Fatalf("%+v", c)
+	}
+}
