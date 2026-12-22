@@ -1,0 +1,16 @@
+# the built binary
+/tool-crib-cutting-tool-regrind-tracker
+/tool-crib-cutting-tool-regrind-tracker.exe
+
+# the shop's crib log — never commit it
+*-data.json
+*-data.json.tmp-*
+*.csv
+
+# editor and OS litter
+.DS_Store
+*.swp
+*~
+.idea/
+.vscode/
+.tmp/

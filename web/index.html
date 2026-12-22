@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; connect-src 'self'">
+<meta name="robots" content="noindex, nofollow">
+<title>Tool Crib &amp; Regrind Tracker · Open MSME</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Tool Crib</span>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1 class="apptitle">Tool crib and regrind tracker</h1>
+
+  <nav class="tabs seg" aria-label="Sections">
+    <button type="button" data-tab="stock" aria-pressed="true">Stock &amp; reorder</button>
+    <button type="button" data-tab="held" aria-pressed="false">Who has what</button>
+    <button type="button" data-tab="regrind" aria-pressed="false">Regrind</button>
+    <button type="button" data-tab="cost" aria-pressed="false">Cost per edge</button>
+    <button type="button" data-tab="history" aria-pressed="false">History</button>
+  </nav>
+
+  <p class="flash" id="flash" role="status" aria-live="polite" hidden></p>
+
+  <section class="card panel" id="currency-ask" hidden>
+    <h2>Which currency are your tool bills in?</h2>
+    <p class="hint">Every amount in this log is in one currency. It cannot be switched once prices are in.</p>
+    <div class="btnrow">
+      <button class="btn primary" type="button" data-currency="INR">₹ Indian rupee</button>
+      <button class="btn primary" type="button" data-currency="PHP">₱ Philippine peso</button>
+    </div>
+  </section>
+
+  <p class="printonly" id="as-of"></p>
+
+  <section class="card panel" id="panel-stock">
+    <h2>What to order, most urgent first</h2>
+    <div class="counts" id="stock-counts"></div>
+    <div class="tablewrap" tabindex="0" role="region" aria-label="Stock">
+      <table class="breakdown board" id="stock-table">
+        <thead><tr><th>Status</th><th>Tool type</th><th class="num">Ready</th><th class="num">Min</th><th class="num">Buy</th><th>Where the rest are</th><th class="acts">Actions</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="empty" id="stock-empty" hidden>No tool types yet. Add the first one: an insert, a drill or an end mill you keep running out of.</p>
+    <div class="btnrow">
+      <button class="btn primary" type="button" id="add-item">Add a tool type</button>
+      <button class="btn ghost" type="button" data-print>Print</button>
+    </div>
+    <p class="note">Ready means it can be issued now: unused, or freshly ground and not below its size limit. Tools with operators, dull tools and part-used inserts are not counted as ready. An alert comes when ready is at or below the minimum. Pieces on order or at the grinder turn it into "chase", because buying again would double up.</p>
+  </section>
+
+  <section class="card panel" id="panel-held" hidden>
+    <h2>Who has what</h2>
+    <div class="tablewrap" tabindex="0" role="region" aria-label="Tools out with operators">
+      <table class="breakdown board" id="held-table">
+        <thead><tr><th>Person</th><th>Tool</th><th class="num">Pieces out</th><th>Since</th><th>Job or machine</th><th class="acts">Actions</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="empty" id="held-empty" hidden></p>
+    <h3 class="sub">People tools are issued to</h3>
+    <div class="tablewrap" tabindex="0" role="region" aria-label="People">
+      <table class="breakdown" id="people-table">
+        <thead><tr><th>Name</th><th class="num">Pieces out</th><th class="acts">Actions</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="btnrow">
+      <button class="btn primary" type="button" id="add-person">Add a person</button>
+      <button class="btn ghost" type="button" data-print>Print</button>
+    </div>
+    <p class="note">This list knows only what was typed in. A name here says who took a tool, not who is at fault for it. The law limits taking the cost of a lost tool out of wages, and the worker must be heard first. Take advice before doing that.</p>
+  </section>
+
+  <section class="card panel" id="panel-regrind" hidden>
+    <h2>Regrind</h2>
+    <div class="counts" id="regrind-counts"></div>
+    <div class="btnrow tight">
+      <button class="btn primary" type="button" id="send-regrind">Send dull tools for regrind</button>
+      <button class="btn ghost" type="button" data-print>Print</button>
+    </div>
+    <div class="field narrow gap"><label for="tool-filter">Find a tool <span class="hint">number, status or person</span></label><input type="text" id="tool-filter"></div>
+    <div class="tablewrap" tabindex="0" role="region" aria-label="Numbered tools">
+      <table class="breakdown board" id="tool-table">
+        <thead><tr><th>Tool</th><th>Where</th><th>Regrinds</th><th>Size now</th><th class="num">Spent on it</th><th>Regrind card</th><th class="acts">Actions</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="empty" id="tool-empty" hidden></p>
+    <p class="note">The regrind limit and size limit are the ones you set on the tool type. Take them from the tool maker or your grinder: this tool does not know them.</p>
+  </section>
+
+  <section class="card panel" id="panel-cost" hidden>
+    <h2>What each cutting edge really cost</h2>
+    <p class="hint" id="lost-total"></p>
+    <div class="tablewrap" tabindex="0" role="region" aria-label="Cost per cutting edge">
+      <table class="breakdown board" id="cost-table">
+        <thead><tr><th>Tool type</th><th class="num">Cost per edge</th><th class="num">On paper</th><th class="num">Edges used</th><th class="num">Money spent</th><th class="num">Lost</th><th>Read this with it</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="empty" id="cost-empty" hidden>Nothing to show until a tool type is added.</p>
+    <div class="btnrow"><button class="btn ghost" type="button" data-print>Print</button></div>
+    <div class="note">
+      <p><strong>Cost per edge</strong> is the money spent on finished tools, with their regrinds, divided by the edges they really gave. For inserts it covers every piece started, finished or lost. An edge counts when it was worn out or broken in use. A lost tool keeps its full cost and adds no edge.</p>
+      <p><strong>On paper</strong> is the last price and the average regrind cost, if every edge and every allowed regrind were used. The gap between the two is what losses, early scrap and unused edges cost you.</p>
+      <p>On a numbered tool one edge means one sharp life, however many flutes it has. A reground edge may cut fewer parts than a new one, and this tool does not count parts. So do not pick a brand, or judge regrinding, on this figure alone.</p>
+    </div>
+  </section>
+
+  <section class="card panel" id="panel-history" hidden>
+    <h2>History</h2>
+    <p class="hint">Every line ever typed, newest first. Lines are never changed or removed. A correction is a new line that takes the old one's place in the figures.</p>
+    <div class="field narrow"><label for="history-filter">Find <span class="hint">a tool, a person, an entry number</span></label><input type="text" id="history-filter"></div>
+    <div class="tablewrap" tabindex="0" role="region" aria-label="History">
+      <table class="breakdown board" id="history-table">
+        <thead><tr><th>Entry</th><th>Happened on</th><th>What</th><th>Typed in at</th><th class="acts">Actions</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="empty" id="history-more"></p>
+    <div class="btnrow">
+      <a class="btn ghost" href="api/history.csv" download>Download as CSV</a>
+      <button class="btn ghost" type="button" data-print>Print</button>
+    </div>
+  </section>
+</main>
+
+<dialog id="dialog" aria-labelledby="dialog-title">
+  <form id="form" autocomplete="off" novalidate>
+    <h2 id="dialog-title"></h2>
+    <p class="hint" id="dialog-hint"></p>
+    <div id="fields"></div>
+    <p class="flash" id="form-error" role="alert" data-level="bad" hidden></p>
+    <div class="btnrow">
+      <button class="btn primary" type="submit" id="save">Save</button>
+      <button class="btn ghost" type="button" id="cancel">Close</button>
+    </div>
+  </form>
+</dialog>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span>Everything stays in one file on this computer: <span id="data-file"></span></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

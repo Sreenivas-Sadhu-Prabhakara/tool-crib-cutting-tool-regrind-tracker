@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>Tool Crib &amp; Cutting-Tool Regrind Tracker · Open MSME</title>
+<meta name="description" content="A free tool crib for small machine shops: who has which cutting tool, what to reorder, how often each tool was reground, and what each cutting edge really cost. Runs on your own computer.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Tool Crib <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Manufacturing · India and the Philippines</p>
+    <h1>Know who has the tool, and what each edge cost you</h1>
+    <p class="lede">Tools walk off, nobody knows who has what, and the crib buys extra to be safe. This keeps a log of every issue, return and regrind, warns when a type runs low, and works out the real cost of each cutting edge.</p>
+    <div class="who">
+      <span class="pill">CNC shops, job shops, tool rooms</span>
+      <span class="pill">One program, runs on your own computer</span>
+    </div>
+  </section>
+
+  <div class="prose">
+
+    <h2>What it does</h2>
+    <p><strong>Issue and return.</strong> Inserts and small drills go out by quantity. Tools you regrind go out one by one, by the number on the shank. Each return says what came back, and how.</p>
+    <p><strong>Who has what.</strong> Everything out, by person, longest out first.</p>
+    <p><strong>Reorder alerts.</strong> Only pieces ready to issue count. Dull tools, part-used inserts and tools with operators do not. If more are on order or at the grinder, it says chase them before you buy again.</p>
+    <p><strong>Regrind card.</strong> Every trip to the grinder with its cost and the size after it. A tool at its limit cannot be sent again. When a reground tool is issued, the screen gives its present size, so the machine offset can be set.</p>
+    <p><strong>Cost per cutting edge.</strong> The money spent on finished tools, divided by the edges they really gave. Lost tools and unused corners push it up, as they should.</p>
+    <p><strong>A history that stays.</strong> A mistake is corrected by a new line with a reason. The old line remains.</p>
+
+    <h2>Worked example</h2>
+    <p>These names and prices are made up. They only show the sums.</p>
+    <p>A shop receives 10 four-edge inserts at ₹400 each. One operator takes 6. He hands back 1 unused and 4 finished, and 1 is lost. The 4 finished ones have 10 corners worn. Next day the crib should hold 5 but the count finds 4.</p>
+    <pre tabindex="0">pieces finished, lost or missing   4 + 1 + 1        = 6
+money                              6 × ₹400         = ₹2,400
+edges really used                                   = 10
+cost per edge                      ₹2,400 ÷ 10      = ₹240
+on paper                           ₹400 ÷ 4         = ₹100</pre>
+    <p>A 10 mm end mill costs ₹3,000 and may be reground twice. It wears out once, is reground for ₹300, measures 9.80 mm, and then breaks.</p>
+    <pre tabindex="0">money                              ₹3,000 + ₹300    = ₹3,300
+sharp lives used                                    = 2
+cost per edge                      ₹3,300 ÷ 2       = ₹1,650
+on paper            (₹3,000 + 2 × ₹300) ÷ 3 lives   = ₹1,200</pre>
+
+    <h2>Install and run</h2>
+    <p>You need Go 1.25 or later to build it. After that it is one file.</p>
+    <pre tabindex="0">git clone https://github.com/Sreenivas-Sadhu-Prabhakara/tool-crib-cutting-tool-regrind-tracker
+cd tool-crib-cutting-tool-regrind-tracker
+go build -o tool-crib-cutting-tool-regrind-tracker .
+./tool-crib-cutting-tool-regrind-tracker</pre>
+    <p>Then open <code>http://127.0.0.1:8080/</code>.</p>
+    <ol class="steps">
+      <li>Choose rupees or pesos. Add the people who draw tools.</li>
+      <li>Add each tool type with its minimum. For tools you regrind, set the limits the tool maker or your grinder gives you.</li>
+      <li>Receive what is on the shelf today, with the price of one piece. Mark each numbered tool with the number shown.</li>
+      <li>Record each issue and return as it happens. Count the shelf now and then.</li>
+      <li>Look at Stock each morning, and at Cost per edge each month.</li>
+    </ol>
+
+    <h2>What it stores</h2>
+    <p>One file on your computer, with your workers' names, what they took and what you paid. It is not encrypted, and there is no password. Nothing is sent anywhere. Back it up by copying the file.</p>
+
+    <div class="note">
+      <p><strong>What it does not do.</strong> It knows only what is typed in. It does not count parts cut, so a reground edge that cuts fewer parts looks as good as a new one. It supplies no regrind or size limits. A lost tool against a name does not show who is at fault: the law in both countries limits taking such losses out of wages, so check the current rules first.</p>
+    </div>
+
+  </div>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a> · <a href="https://github.com/Sreenivas-Sadhu-Prabhakara/tool-crib-cutting-tool-regrind-tracker">Source</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>

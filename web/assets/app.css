@@ -1,0 +1,68 @@
+/* Tool Crib: the few components the shared kit does not carry. */
+.apptitle { font-size: 1.4rem; margin: 22px 0 0; }
+.tabs { margin: 16px 0; }
+.panel { margin-bottom: 22px; }
+.panel h3.sub { margin: 26px 0 6px; font-size: .98rem; }
+.hint { font-size: .85rem; color: var(--ink-3); max-width: 72ch; margin: 0 0 12px; }
+.empty { font-size: .9rem; color: var(--ink-3); }
+.field.narrow { max-width: 320px; }
+.field.gap { margin-top: 16px; }
+.btnrow.tight { margin-top: 0; }
+a.btn { display: inline-block; }
+.note p { margin: 0 0 8px; } .note p:last-child { margin: 0; }
+
+input[type=date] { width: 100%; font: inherit; font-size: .95rem; padding: 10px 12px; border-radius: 9px;
+  border: 1px solid var(--line-2); background: var(--surface); color: var(--ink); }
+input[type=date]:focus { outline: 2px solid var(--tool); outline-offset: 1px; }
+
+.flash { font-size: .9rem; border-radius: 8px; padding: 10px 14px; margin: 0 0 16px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+.flash[data-level="bad"] { border-left: 3px solid var(--bad); }
+.flash[data-level="ok"] { border-left: 3px solid var(--ok); }
+
+.counts { display: flex; gap: 10px; flex-wrap: wrap; margin: 0 0 16px; }
+.counts .c { flex: 1 1 110px; border: 1px solid var(--line); border-left: 3px solid var(--line-2); border-radius: var(--radius); padding: 10px 12px; }
+.counts .n { font-size: 1.5rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.counts .l { font-size: .8rem; color: var(--ink-2); }
+.counts .red { border-left-color: var(--bad); } .counts .amber { border-left-color: var(--warn); }
+
+.chip { display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: .74rem; padding: 3px 8px;
+  border-radius: 6px; white-space: nowrap; border: 1px solid var(--line-2); color: var(--ink); }
+.chip::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--ink-3); }
+.chip.red::before { background: var(--bad); } .chip.amber::before { background: var(--warn); } .chip.green::before { background: var(--ok); }
+
+.tablewrap { overflow-x: auto; }
+table.board { min-width: 760px; }
+.breakdown td { vertical-align: top; }
+.breakdown th, .breakdown td { padding: 8px 7px; }
+.brand { white-space: nowrap; }
+.breakdown .sub2 { display: block; font-size: .8rem; color: var(--ink-3); }
+.breakdown td.wrapcell { min-width: 220px; }
+.breakdown td.num b { font-size: 1rem; }
+.breakdown .acts { text-align: right; }
+.breakdown td.acts { min-width: 130px; }
+.breakdown tr.gone td { color: var(--ink-3); }
+.breakdown tr.gone .what { text-decoration: line-through; }
+.tbtn { font: inherit; font-size: .8rem; cursor: pointer; padding: 5px 10px; border-radius: 7px; margin: 0 0 4px 4px;
+  border: 1px solid var(--line-2); background: var(--surface); color: var(--ink-2); }
+.tbtn:hover { color: var(--ink); border-color: var(--ink-3); }
+summary { cursor: pointer; }
+
+dialog { width: min(560px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow-y: auto; border: 1px solid var(--line-2);
+  border-radius: var(--radius); background: var(--surface); color: var(--ink); padding: 20px; }
+dialog::backdrop { background: rgba(10, 10, 14, .55); }
+dialog h2 { margin: 0 0 6px; font-size: 1.15rem; }
+.field > label .hint { display: block; margin: 0; }
+.field.check > label { display: flex; gap: 8px; align-items: baseline; font-weight: 500; }
+fieldset.field { border: 1px solid var(--line-2); border-radius: 9px; padding: 8px 12px; }
+fieldset.field legend { font-size: .85rem; font-weight: 600; color: var(--ink-2); padding: 0 4px; }
+fieldset.field label { display: block; font-size: .92rem; padding: 4px 0; }
+.btn:focus-visible, .tbtn:focus-visible, .seg button:focus-visible, .tablewrap:focus-visible, summary:focus-visible { outline: 2px solid var(--tool-text); outline-offset: 2px; }
+
+.printonly { display: none; }
+@media print {
+  .printonly { display: block; }
+  .tabs, .flash, .apptitle, .acts, .field.narrow, .counts { display: none; }
+  .tablewrap { overflow: visible; }
+  table.board { min-width: 0; font-size: .75rem; }
+}
+#data-file { overflow-wrap: anywhere; }
