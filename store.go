@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"io"
 	"io/fs"
 	"os"
 	"path/filepath"
@@ -52,8 +53,14 @@ func OpenStore(path string) (*Store, error) {
 		if err := decoder.Decode(&file); err != nil {
 			return nil, fmt.Errorf("the data file %s is damaged, restore a backup: %w", absolute, err)
 		}
+		if _, err := decoder.Token(); err != io.EOF {
+			return nil, fmt.Errorf("the data file %s is damaged, restore a backup: there is more after its end", absolute)
+		}
 		if file.Format != fileFormat {
 			return nil, fmt.Errorf("the data file %s has format %q; this version reads %q", absolute, file.Format, fileFormat)
+		}
+		if len(file.Entries) == 0 {
+			return nil, fmt.Errorf("the data file %s is damaged, restore a backup: it has no entries", absolute)
 		}
 		s.log = file.Entries
 	}

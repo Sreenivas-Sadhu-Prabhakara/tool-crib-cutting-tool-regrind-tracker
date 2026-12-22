@@ -148,7 +148,7 @@ type UnitRow struct {
 	Status   string  `json:"status"`
 	Since    string  `json:"since"`
 	Days     int     `json:"days"`
-	Who      string  `json:"who"` // operator holding or last holding it, or the grinder
+	Who      string  `json:"who"` // operator holding it or who lost it, or the grinder
 	Regrinds int     `json:"regrinds"`
 	Max      int     `json:"max"`
 	Prior    int     `json:"prior"`
@@ -228,6 +228,9 @@ func (s *State) Costs() []CostRow {
 			}
 			if n := it.Part + stock.OutPart; n > 0 {
 				note("%s part-used, with edges still to come; their full cost is already in", pieces(n))
+			}
+			if it.lostPart > 0 {
+				note("%s lost part-used: the price is in the money spent, but not in the money lost", pieces(it.lostPart))
 			}
 			if n := stock.Out - stock.OutPart; n > 0 {
 				note("%s out with operators, not counted yet", pieces(n))

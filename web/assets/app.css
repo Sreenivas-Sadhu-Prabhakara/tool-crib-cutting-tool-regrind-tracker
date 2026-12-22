@@ -58,6 +58,17 @@ fieldset.field legend { font-size: .85rem; font-weight: 600; color: var(--ink-2)
 fieldset.field label { display: block; font-size: .92rem; padding: 4px 0; }
 .btn:focus-visible, .tbtn:focus-visible, .seg button:focus-visible, .tablewrap:focus-visible, summary:focus-visible { outline: 2px solid var(--tool-text); outline-offset: 2px; }
 
+/* On a phone a row becomes a block, so its buttons stay beside its name. */
+@media screen and (max-width: 640px) {
+  table.board, .board tbody { display: block; min-width: 0; }
+  .board thead { display: none; }
+  .board tr { display: block; padding: 10px 0; border-bottom: 1px solid var(--line-2); }
+  .breakdown.board td { display: block; min-width: 0; border: 0; padding: 3px 0; text-align: left; }
+  .board td::before { content: attr(data-label) ": "; font-family: var(--sans); font-size: .8rem; color: var(--ink-3); }
+  .board td.acts::before { content: none; }
+  .board .tbtn { margin: 4px 4px 0 0; padding: 8px 12px; }
+}
+
 .printonly { display: none; }
 @media print {
   .printonly { display: block; }

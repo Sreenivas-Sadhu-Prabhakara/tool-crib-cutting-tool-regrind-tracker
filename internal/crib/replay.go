@@ -244,6 +244,9 @@ func (u *Unit) move(status, on string) error {
 		return fmt.Errorf("%s was already %s on %s; this cannot be dated %s", u.No, u.Status, u.Since, on)
 	}
 	u.Status, u.Since = status, on
+	if status != StatusLost {
+		u.With = 0 // back in the crib's care: a later loss is not the last holder's
+	}
 	return nil
 }
 

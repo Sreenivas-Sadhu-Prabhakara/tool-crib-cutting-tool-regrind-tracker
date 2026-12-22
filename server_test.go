@@ -89,6 +89,8 @@ func TestDamagedFilesAreRefused(t *testing.T) {
 		"cut short":  `{"format":"tool-crib-v1","entries":[{"seq":1`,
 		"other":      `{"format":"tool-crib-v9","entries":[]}`,
 		"new field":  `{"format":"tool-crib-v1","entries":[],"extra":1}`,
+		"no entries": `{"format":"tool-crib-v1"}`,
+		"trailing":   `{"format":"tool-crib-v1","entries":[{"seq":1,"at":"","on":"2026-03-01","kind":"currency","currency":"INR"}]}{"seq":2}`,
 		"line gone":  `{"format":"tool-crib-v1","entries":[{"seq":2,"at":"","on":"2026-03-01","kind":"currency","currency":"INR"}]}`,
 		"impossible": `{"format":"tool-crib-v1","entries":[{"seq":1,"at":"","on":"2026-03-01","kind":"issue","item":9,"qty":1}]}`,
 	} {

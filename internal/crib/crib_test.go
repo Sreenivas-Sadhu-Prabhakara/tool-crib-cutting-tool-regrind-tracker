@@ -591,3 +591,46 @@ func TestPiecesNeverBookedAreNotFree(t *testing.T) {
 		t.Fatalf("%+v", c)
 	}
 }
+
+// A name beside a lost tool can cost a worker money. It belongs there only when
+// the tool was lost while that person had it.
+func TestAToolLostInTheCribNamesNobody(t *testing.T) {
+	b, ravi, _, mill := newBook(t)
+	b.must(Entry{Kind: KindReceive, Item: mill, Qty: 2, Price: rs("3000")})
+	who := func(no string) string {
+		for _, u := range b.st.Tools("2026-03-31") {
+			if u.No == no {
+				return u.Who
+			}
+		}
+		return "no such tool"
+	}
+	b.wearOut("EM10-001", ravi, Dull)
+	b.must(Entry{Kind: KindRegrindOut, Units: []string{"EM10-001"}})
+	b.must(Entry{Kind: KindWriteOff, Unit: "EM10-001", Result: Lost, Note: "the grinder cannot find it"})
+	if got := who("EM10-001"); got != "" {
+		t.Fatalf("lost at the grinder, blamed on %q", got)
+	}
+	b.wearOut("EM10-002", ravi, Lost)
+	if got := who("EM10-002"); got != "Ravi K" {
+		t.Fatalf("lost by Ravi K, shown as %q", got)
+	}
+	b.must(Entry{Kind: KindFound, Unit: "EM10-002", Result: Sharp})
+	b.must(Entry{Kind: KindWriteOff, Unit: "EM10-002", Result: Lost, Note: "gone from the drawer"})
+	if got := who("EM10-002"); got != "" {
+		t.Fatalf("found, then lost in the crib, blamed on %q", got)
+	}
+}
+
+func TestLostPartUsedPiecesAreNotShownAsFree(t *testing.T) {
+	b, ravi, ins, _ := newBook(t)
+	b.must(Entry{Kind: KindReceive, Item: ins, Qty: 6, Price: rs("400")})
+	is := b.must(Entry{Kind: KindIssue, Item: ins, Qty: 1, Operator: ravi})
+	b.must(Entry{Kind: KindReturn, Issue: is, Back: &Back{Part: 1, Edges: ip(1)}})
+	is = b.must(Entry{Kind: KindIssue, Item: ins, Qty: 1, PartUsed: true, Operator: ravi})
+	b.must(Entry{Kind: KindReturn, Issue: is, Back: &Back{Lost: 1}})
+	c := b.cost(ins)
+	if c.Lost != 1 || c.LostCost != 0 || !strings.Contains(strings.Join(c.Notes, " "), "1 piece lost part-used") {
+		t.Fatalf("a lost part-used piece with no word about its price: %+v", c)
+	}
+}

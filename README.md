@@ -27,6 +27,7 @@ CNC shops, job shops and tool rooms losing money on lost, hoarded and over-order
 | Cost per edge, numbered tools | (price + every grinder's charge) of all scrapped and lost tools ÷ sharp lives those tools wore out or broke in use |
 | Cost per edge, inserts | Price paid for every piece started, finished, lost or missing at a count ÷ edges really used. Oldest pieces are charged first (first in, first out) |
 | On paper | Last price ÷ edges per piece; for numbered tools (last price + limit × average regrind cost) ÷ (1 + limit) |
+| Money lost | Price paid for lost and missing pieces, with the regrinds of a numbered tool. An insert lost when part-used is counted as lost, but its price is only in the money spent |
 | Rounding | Amounts are whole paise or centavos. Only the final division is rounded, half up |
 
 One "edge" of a numbered tool is one sharp life, however many flutes it has. The "too few to judge by" mark appears below 5 pieces; that line is this tool's own choice.
@@ -37,10 +38,10 @@ The catalog names no regulation for this tool, and it computes nothing from one.
 
 | Rule | What it says | Source, read on 22 December 2026 |
 | --- | --- | --- |
-| Code on Wages, 2019 (India), sections 18(2)(c) and 21 | A deduction for loss of goods expressly entrusted to an employee may not exceed the loss caused by the employee's own neglect or default, and only after a chance to show cause | Unofficial copy: <https://www.advocatekhoj.com/library/bareacts/codeonwages/21.php> |
+| Code on Wages, 2019 (India), sections 18(2)(c) and 21 | A deduction for loss of goods expressly entrusted to an employee may not exceed the loss caused by the employee's own neglect or default, and only after a chance to show cause | Unofficial copies of [section 18](https://indiankanoon.org/doc/38150456/) and [section 21](https://indiankanoon.org/doc/92428066/). In force since 21 November 2025: [Press Information Bureau](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2192463) |
 | Labor Code of the Philippines (PD 442), Articles 113 to 115 as first numbered | Deductions only in listed cases; deposits for lost tools only in trades where that is recognised; nothing taken from a deposit until the employee has been heard and responsibility clearly shown | <https://lawphil.net/statutes/presdecs/pd1974/pd_442_1974.html> |
 
-**Check current rules.** The official Indian text, the date these sections came into force and the state rules were not confirmed. Later amendments and the later renumbering of the Philippine articles were not checked. The tool never works out a deduction.
+**Check current rules.** The Indian sections were read in unofficial copies, and the central and state rules under them were not checked. Later amendments and the later renumbering of the Philippine articles were not checked. The tool never works out a deduction.
 
 ## Install and run
 

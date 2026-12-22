@@ -20,8 +20,8 @@
     return b;
   }
   function row(table, cells, cls) {
-    var tr = el("tr", cls);
-    cells.forEach(function (c) { tr.appendChild(c); });
+    var tr = el("tr", cls), heads = byId(table).tHead.rows[0].cells;
+    cells.forEach(function (c, i) { c.setAttribute("data-label", heads[i].textContent); tr.appendChild(c); });
     byId(table).tBodies[0].appendChild(tr);
   }
   function cell(text, cls, sub) {
@@ -230,7 +230,7 @@
       ]);
     });
     byId("cost-empty").hidden = S.costs.length > 0;
-    byId("lost-total").textContent = S.currency ? "Tools lost or missing so far, at what was paid for them: " + money(S.lostCost) + "." : "";
+    byId("lost-total").textContent = S.currency ? "Tools lost or missing so far, at what was paid for them: " + money(S.lostCost) + ". Inserts lost when part-used are not in this sum." : "";
   }
 
   /* ---------- history ---------- */
@@ -581,6 +581,14 @@
 
   // A page left open overnight, or changed from another window, catches up.
   window.addEventListener("focus", function () { if (S && !byId("dialog").open) load().catch(fail); });
+
+  // So does a page nobody clicked away from: the first entry of a day must not
+  // offer yesterday's date.
+  var day = new Date().toDateString();
+  window.setInterval(function () {
+    if (!S || byId("dialog").open || day === new Date().toDateString()) return;
+    load().then(function () { day = new Date().toDateString(); }).catch(fail);
+  }, 30000);
 
   load().catch(fail);
 })();
